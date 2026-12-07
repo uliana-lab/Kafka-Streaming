@@ -24,7 +24,7 @@ with open(path, encoding="utf-8") as f:
         if not line.strip():
             continue
         key = line.split(",")[1].encode() if USE_KEY else None
-        producer.send(TOPIC, value=line.encode("utf-8"), key=key,
+        producer.send(TOPIC, value=line.encode("utf-8"), partition=0, key=key,
                       headers=[("seq", str(seq).encode())]).add_callback(on_success).add_errback(on_error)
         time.sleep(DELAY)
 

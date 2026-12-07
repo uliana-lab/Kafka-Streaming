@@ -1,7 +1,7 @@
 import sys
 from kafka import KafkaConsumer
 
-group = sys.argv[1] if len(sys.argv) > 1 else "csv-group"
+group = sys.argv[1] if len(sys.argv) > 1 else "csv-test-group"
 name = sys.argv[2] if len(sys.argv) > 2 else "c1"
 
 consumer = KafkaConsumer(
